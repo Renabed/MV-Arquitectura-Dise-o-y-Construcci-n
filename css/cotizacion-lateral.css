@@ -1,0 +1,243 @@
+.cotizacion-lateral {
+    --lateral-panel: #fff;
+    --lateral-suave: #eef3fd;
+    --lateral-borde: #a0acc3;
+    --lateral-texto: #20324d;
+    --lateral-secundario: #455774;
+    --lateral-acento: #2445a5;
+    --lateral-igual: #2d47b2;
+    --lateral-igual-texto: #fff;
+    --lateral-hover: #e2eafb;
+    --lateral-alerta: #8b3427;
+    --lateral-alerta-fondo: #fff0ec;
+    --lateral-alerta-borde: #d6897d;
+    --lateral-parcial: #6d470d;
+    --lateral-parcial-fondo: #fff5df;
+    --lateral-parcial-borde: #bd873b;
+    --lateral-saldo: #245340;
+    --lateral-saldo-fondo: #eaf5ee;
+    --lateral-saldo-borde: #76a58d;
+    align-self: stretch;
+    min-width: 0;
+}
+
+html[data-tema="noche"] .cotizacion-lateral {
+    --lateral-panel: #1a293f;
+    --lateral-suave: #263852;
+    --lateral-borde: #657995;
+    --lateral-texto: #edf3ff;
+    --lateral-secundario: #cad7eb;
+    --lateral-acento: #bdceff;
+    --lateral-igual: #a5baff;
+    --lateral-igual-texto: #15244e;
+    --lateral-hover: #344968;
+    --lateral-alerta: #ffddd7;
+    --lateral-alerta-fondo: #492b2e;
+    --lateral-alerta-borde: #c7766b;
+    --lateral-parcial: #ffe1ae;
+    --lateral-parcial-fondo: #423323;
+    --lateral-parcial-borde: #bd985e;
+    --lateral-saldo: #d0f2de;
+    --lateral-saldo-fondo: #233e33;
+    --lateral-saldo-borde: #73a68d;
+}
+
+.herramientas-laterales {
+    display: grid;
+    gap: .75rem;
+    min-width: 0;
+    margin-top: .9rem;
+}
+
+.acceso-presupuesto-movil { display: none; }
+@media (max-width: 900px) {
+    .acceso-presupuesto-movil {
+        display: inline-block;
+        margin: .55rem 0 0 .42rem;
+        padding: .2rem .1rem;
+        color: var(--mv-tema-enlace, #2445a5);
+        font-size: .87rem;
+        font-weight: 650;
+    }
+    html[data-tema="noche"] .acceso-presupuesto-movil { color: #bdceff; }
+    .acceso-presupuesto-movil:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+@media (min-width: 901px) and (min-height: 480px) {
+    .herramientas-laterales {
+        --lateral-margen-inferior: .75rem;
+        position: sticky;
+        top: calc(var(--altura-cabecera, 104px) + .75rem);
+        max-height: calc(100dvh - var(--altura-cabecera, 104px) - .75rem - var(--lateral-margen-inferior));
+        overflow: auto;
+        scrollbar-width: thin;
+        scroll-padding-block: .3rem;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1240px) and (min-height: 480px) {
+    .herramientas-laterales { --lateral-margen-inferior: 9rem; }
+}
+
+.herramientas-laterales #plan-presupuesto { margin-top: 0; scroll-margin-top: calc(var(--altura-cabecera, 104px) + .75rem); }
+.herramientas-laterales .modulo-plan > summary { padding: .75rem .85rem; }
+.herramientas-laterales .modulo-plan > summary:focus-visible { outline-offset: -3px; }
+.herramientas-laterales .modulo-contenido { gap: .7rem; padding: .82rem; }
+.herramientas-laterales .presupuesto-entrada { max-width: none; }
+.herramientas-laterales #presupuesto-ayuda { color: var(--lateral-secundario); font-size: .75rem; }
+.herramientas-laterales .campo-moneda:focus-within { outline-color: var(--mv-tema-foco); }
+.herramientas-laterales .campo-moneda input::placeholder { color: var(--lateral-secundario); opacity: 1; }
+
+#presupuesto-estado {
+    --lateral-estado-texto: var(--lateral-texto);
+    --lateral-estado-fondo: var(--lateral-suave);
+    --lateral-estado-borde: var(--lateral-borde);
+    display: grid;
+    gap: .45rem;
+    min-width: 0;
+    padding: .6rem .7rem;
+    border: 1px solid var(--lateral-estado-borde);
+    border-inline-start-width: 3px;
+    border-radius: .5rem;
+    color: var(--lateral-estado-texto);
+    background: var(--lateral-estado-fondo);
+    overflow-wrap: anywhere;
+}
+
+#presupuesto-estado[data-estado="exceso"],
+#presupuesto-estado[data-estado="invalido"] {
+    --lateral-estado-texto: var(--lateral-alerta);
+    --lateral-estado-fondo: var(--lateral-alerta-fondo);
+    --lateral-estado-borde: var(--lateral-alerta-borde);
+}
+
+#presupuesto-estado[data-estado="parcial"] {
+    --lateral-estado-texto: var(--lateral-parcial);
+    --lateral-estado-fondo: var(--lateral-parcial-fondo);
+    --lateral-estado-borde: var(--lateral-parcial-borde);
+}
+
+#presupuesto-estado:is([data-estado="saldo"], [data-estado="justo"]) {
+    --lateral-estado-texto: var(--lateral-saldo);
+    --lateral-estado-fondo: var(--lateral-saldo-fondo);
+    --lateral-estado-borde: var(--lateral-saldo-borde);
+}
+
+.presupuesto-indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem .65rem;
+    margin: 0;
+}
+
+.presupuesto-indicadores > div { min-width: 0; }
+.presupuesto-indicadores dt { font-size: .76rem; }
+.presupuesto-indicadores dd {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.24;
+    font-variant-numeric: tabular-nums;
+}
+
+#presupuesto-mensaje {
+    padding-top: .36rem;
+    border-top: 1px solid var(--lateral-estado-borde);
+    font-size: .78rem;
+    line-height: 1.42;
+}
+
+#presupuesto-mensaje:empty { display: none; }
+#presupuesto-estado[data-estado="exceso"] #presupuesto-mensaje { font-weight: 700; }
+
+.presupuesto-etapas {
+    min-width: 0;
+    border: 1px solid var(--lateral-borde);
+    border-radius: .55rem;
+    background: var(--lateral-panel);
+    color: var(--lateral-texto);
+    overflow-wrap: anywhere;
+}
+
+.presupuesto-etapas > summary {
+    padding: .55rem .65rem;
+    color: var(--lateral-acento);
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.presupuesto-etapas > summary:focus-visible { outline-offset: -3px; }
+.presupuesto-etapas[open] > summary { border-bottom: 1px solid var(--lateral-borde); }
+.presupuesto-etapas > :is(.prioridades-trabajos, .resultado-presupuesto, .boton-secundario) { margin: .58rem; }
+.presupuesto-etapas .prioridades-trabajos:empty { display: none; }
+.presupuesto-etapas .fila-prioridad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 6.9rem);
+    gap: .45rem;
+    padding: .55rem;
+}
+
+.presupuesto-etapas .fila-prioridad label { min-width: 0; }
+.presupuesto-etapas .resumen-etapas { grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); }
+.presupuesto-etapas .resumen-etapas > div { padding: .45rem; }
+.presupuesto-etapas .resumen-etapas strong { font-size: .87rem; }
+.presupuesto-etapas .etapa-obra { padding: .65rem; }
+.presupuesto-etapas .resultado-presupuesto { gap: .55rem; }
+.presupuesto-etapas .boton-secundario { max-width: calc(100% - 1.16rem); white-space: normal; }
+
+#calculadora-panel:focus-visible {
+    outline: 2px solid var(--mv-tema-foco);
+    outline-offset: -2px;
+}
+
+.calculadora-pantalla {
+    display: grid;
+    gap: .18rem;
+    min-width: 0;
+    padding: .65rem .73rem;
+    border: 1px solid var(--lateral-borde);
+    border-radius: .6rem;
+    color: var(--lateral-texto);
+    background: var(--lateral-panel);
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.calculadora-pantalla[data-error="true"] {
+    border-color: var(--lateral-alerta-borde);
+    background: var(--lateral-alerta-fondo);
+    color: var(--lateral-alerta);
+}
+
+.calculadora-operacion { min-height: 1.1em; color: var(--lateral-secundario); font-size: .75rem; }
+.calculadora-pantalla[data-error="true"] .calculadora-operacion { color: inherit; }
+.calculadora-resultado {
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+.calculadora-teclas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .36rem; }
+.calculadora-tecla {
+    min-width: 0;
+    min-height: 44px;
+    padding: .3rem;
+    border: 1px solid var(--lateral-borde);
+    border-radius: .46rem;
+    color: var(--lateral-texto);
+    background: var(--lateral-panel);
+    font: 700 .95rem/1.1 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+
+.calculadora-tecla:hover { background: var(--lateral-hover); }
+.calculadora-tecla:focus-visible { outline: 2px solid var(--mv-tema-foco); outline-offset: 1px; }
+.calculadora-tecla-operador { background: var(--lateral-suave); color: var(--lateral-acento); }
+.calculadora-tecla-igual { background: var(--lateral-igual); color: var(--lateral-igual-texto); }
+.calculadora-tecla-igual:hover { background: var(--lateral-igual); box-shadow: inset 0 0 0 2px currentColor; }
+.calculadora-tecla-cero { grid-column: span 2; }
+
+@media (max-width: 400px) {
+    .presupuesto-etapas .fila-prioridad { grid-template-columns: minmax(0, 1fr); }
+}

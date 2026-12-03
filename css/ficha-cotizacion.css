@@ -1,0 +1,106 @@
+.ficha-modal {
+    --ficha-modal-fondo: #fff;
+    --ficha-modal-panel: #f2f6ff;
+    --ficha-modal-texto: #162743;
+    --ficha-modal-secundario: #415777;
+    --ficha-modal-borde: #abbdd7;
+    --ficha-modal-enlace: #214499;
+    --ficha-modal-accion: #243f9e;
+    --ficha-modal-accion-texto: #fff;
+    --ficha-modal-foco: #91540a;
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(59rem, calc(100vw - 1.4rem));
+    max-width: none;
+    max-height: min(54rem, calc(100dvh - 1.4rem));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    background: var(--ficha-modal-fondo);
+    color: var(--ficha-modal-texto);
+    border: 1px solid var(--ficha-modal-borde);
+    border-radius: .9rem;
+    box-shadow: 0 1.1rem 4rem #08172b68;
+}
+
+html[data-tema="noche"] .ficha-modal {
+    --ficha-modal-fondo: #172034;
+    --ficha-modal-panel: #222f49;
+    --ficha-modal-texto: #f2f5ff;
+    --ficha-modal-secundario: #c2cde1;
+    --ficha-modal-borde: #607498;
+    --ficha-modal-enlace: #b9ceff;
+    --ficha-modal-accion: #aec3ff;
+    --ficha-modal-accion-texto: #101e45;
+    --ficha-modal-foco: #ffca71;
+}
+
+.ficha-modal[open] { display: flex; flex-direction: column; }
+.ficha-modal::backdrop { background: #0a1426bb; }
+html:has(.ficha-modal[open]) { overflow: hidden; }
+
+.ficha-modal-cabecera,
+.ficha-modal-acciones {
+    flex: 0 0 auto;
+    padding: .65rem clamp(.72rem, 3vw, 1.35rem);
+    background: var(--ficha-modal-panel);
+    color: var(--ficha-modal-texto);
+}
+
+.ficha-modal-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+    border-bottom: 1px solid var(--ficha-modal-borde);
+}
+
+.ficha-modal-cabecera h2 { font-size: clamp(1.04rem, 3.9vw, 1.35rem); line-height: 1.22; margin: 0; color: var(--ficha-modal-texto); }
+.ficha-modal-contenido { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: clamp(.7rem, 3vw, 1.45rem); }
+.ficha-modal-acciones { border-top: 1px solid var(--ficha-modal-borde); }
+.ficha-modal-botones { display: flex; justify-content: flex-end; align-items: stretch; flex-wrap: wrap; gap: .45rem; }
+.ficha-modal-estado { margin: 0 0 .45rem; color: var(--ficha-modal-secundario); font-size: .85rem; }
+.ficha-modal-estado:empty { display: none; }
+.ficha-modal-estado a { color: var(--ficha-modal-enlace); font-weight: 700; }
+
+.ficha-modal :is(.ficha-boton, .ficha-cerrar, .ficha-accion-campo) {
+    min-height: 44px;
+    min-width: 0;
+    padding: .36rem .68rem;
+    border: 1px solid var(--ficha-modal-borde);
+    border-radius: .42rem;
+    color: var(--ficha-modal-enlace);
+    background: var(--ficha-modal-fondo);
+    font: 700 .88rem/1.25 Arial, Helvetica, sans-serif;
+    text-align: center;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.ficha-modal .ficha-cerrar { flex: none; min-width: 44px; font-size: 1.3rem; }
+.ficha-modal .ficha-accion-campo { min-height: 33px; margin: .17rem 0 .1rem .42rem; font-size: .78rem; }
+.ficha-modal .ficha-boton-primario { background: var(--ficha-modal-accion); color: var(--ficha-modal-accion-texto); border-color: var(--ficha-modal-accion); }
+.ficha-modal :is(.ficha-boton, .ficha-cerrar, .ficha-accion-campo):not(.ficha-boton-primario):hover { border-color: var(--ficha-modal-enlace); background: var(--ficha-modal-panel); }
+.ficha-modal .ficha-boton-primario:hover { box-shadow: inset 0 0 0 2px var(--ficha-modal-accion-texto); }
+.ficha-modal :is(button,summary,a):focus-visible { outline: 2px solid var(--ficha-modal-foco); outline-offset: 2px; }
+
+@media (max-width: 33rem) {
+    .ficha-modal-botones { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .ficha-modal .ficha-boton-primario { grid-column: 1 / -1; }
+}
+
+@media (max-height: 36rem) {
+    .ficha-modal-cabecera,
+    .ficha-modal-acciones { padding-block: .35rem; }
+}
+
+@media print {
+    html:has(body.ficha-imprimiendo) { overflow: visible; }
+    body.ficha-imprimiendo { margin: 0; color: #15243d; background: #fff !important; }
+    body.ficha-imprimiendo > :not(#ficha-cotizacion) { display: none !important; }
+    body.ficha-imprimiendo #ficha-cotizacion { position: static; display: block; inset: auto; margin: 0; width: auto; max-height: none; border: 0; border-radius: 0; background: #fff; overflow: visible; box-shadow: none; }
+    body.ficha-imprimiendo #ficha-cotizacion::backdrop { display: none; }
+    body.ficha-imprimiendo .ficha-modal-contenido { overflow: visible; padding: 0; }
+    body.ficha-imprimiendo :is(.ficha-modal-cabecera,.ficha-modal-acciones) { display: none; }
+}

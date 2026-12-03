@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><script src="js/tema.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Comunícate con MV Arquitectura, Diseño y Construcción. Teléfonos, WhatsApp, ubicación en San Juan de Lurigancho y formulario de atención." name="description"/>
+<title>Contacto - MV Arquitectura, Diseño y Construcción</title>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="css/mavi.css" rel="stylesheet"/>
+</head>
+<body>
+<div aria-hidden="true" class="pantalla-carga">
+<img alt="" src="img/mv_logo_completo_blanco.png"/>
+<span class="circulo-carga"></span>
+<p>Preparando espacios...</p>
+</div>
+<header>
+<a aria-label="Ir al inicio" class="marca" href="index.html">
+<img alt="MV Arquitectura, Diseño y Construcción" src="img/mv_logo_completo_blanco.png"/>
+</a>
+<input aria-hidden="true" class="menu-toggle" id="menu-toggle" type="checkbox"/>
+<label aria-label="Abrir o cerrar menú" class="menu-hamburguesa" for="menu-toggle">☰</label>
+<nav aria-label="Navegación principal">
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="servicios.html">Servicios</a></li>
+<li><a href="nosotros.html">Nosotros</a></li>
+<li><a href="proceso.html">Proceso</a></li>
+<li><a href="cotizacion.html">Cotización</a></li>
+<li><a href="index.html#contacto">Contacto</a></li>
+</ul>
+</nav>
+<div class="busqueda-sitio" role="search">
+<label class="sr-only" for="buscar-sitio">Buscar servicios, proyectos y herramientas</label>
+<input aria-autocomplete="list" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" id="buscar-sitio" placeholder="Buscar servicios o soluciones..." type="search"/>
+<span aria-hidden="true" class="busqueda-icono">⌕</span>
+<div aria-label="Resultados de búsqueda" class="resultados-busqueda" hidden="" id="resultados-busqueda" role="listbox"></div>
+</div>
+<div class="tema-selector"><label class="tema-etiqueta" for="tema-mv">Apariencia</label><select aria-label="Elegir apariencia del sitio" id="tema-mv"><option value="auto">◐ Automático</option><option value="dia">☀ Día</option><option value="noche">☾ Noche</option></select></div></header>
+<main>
+<section id="inicio">
+<div class="inicio-texto">
+<p class="etiqueta">Estamos para escucharte</p>
+<h1>Hablemos sobre tu próximo proyecto</h1>
+<p>
+                    Resolvemos tus dudas técnicas, coordinamos visitas de evaluación en obra 
+                    y te asesoramos en cada etapa de tu construcción o remodelación.
+                </p>
+<p><strong>Atención directa por teléfono, WhatsApp o correo electrónico.</strong></p>
+<a class="boton" href="#formulario-contacto">Enviar un mensaje</a>
+</div>
+<div class="galeria-css galeria-inicio">
+<img alt="Vivienda moderna diseñada por MV" src="img/img_09.jpeg"/>
+<img alt="Diseño de interiores moderno" src="img/interiores_ambientes_comodos_y_funcionales.jpg"/>
+</div>
+</section>
+<section class="seccion-formulario" id="formulario-contacto">
+<p class="etiqueta">Escríbenos</p>
+<h2 style="font-size: 2.1rem; margin-bottom: 10px;">Envíanos tu consulta</h2>
+<p>Completa la consulta y elige enviarla mediante tu aplicación de correo o WhatsApp.</p>
+<div class="reclamo-contacto"><div><strong>¿Necesitas preparar un reclamo o queja?</strong><p>Completa la hoja y envíala al correo de atención desde la misma página.</p></div><a href="reclamaciones.html" class="boton">Ir al Libro de Reclamaciones</a></div>
+            <div class="contenedor-cotizador">
+<form action="mailto:charmarva6789@gmail.com" class="formulario-mv" enctype="text/plain" id="form-contacto" method="post">
+<div class="fila-doble">
+<div class="campo-grupo">
+<label for="contacto-nombre">Nombre y apellido *</label>
+<input id="contacto-nombre" name="nombre" autocomplete="name" minlength="3" maxlength="120" placeholder="Ej. Ana Torres" required="" type="text"/>
+</div>
+<div class="campo-grupo">
+<label for="contacto-telefono">Teléfono / Celular *</label>
+<input id="contacto-telefono" name="telefono" autocomplete="tel-national" inputmode="numeric" data-telefono-numerico minlength="7" maxlength="9" pattern="[0-9]{7,9}" title="Ingresa de 7 a 9 dígitos sin espacios ni símbolos" placeholder="Ej. 970534919" required="" type="tel"/>
+</div>
+</div>
+<div class="fila-doble">
+<div class="campo-grupo">
+<label for="contacto-correo">Correo electrónico *</label>
+<input id="contacto-correo" name="correo" autocomplete="email" inputmode="email" maxlength="160" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Escribe un correo válido, por ejemplo nombre@gmail.com o nombre@empresa.com.pe" placeholder="nombre@correo.com" required="" type="email"/>
+</div>
+<div class="campo-grupo">
+<label for="contacto-asunto">Motivo de consulta *</label>
+<select id="contacto-asunto" name="asunto" required>
+<option value="" selected disabled>Selecciona un motivo</option>
+<option value="visita">Agendar visita técnica</option>
+<option value="informacion">Información sobre servicios</option>
+<option value="presupuesto">Consulta sobre presupuesto</option>
+<option value="otro">Otro motivo</option>
+</select>
+</div>
+</div>
+<div class="campo-grupo">
+<label for="contacto-mensaje">Mensaje *</label>
+<textarea id="contacto-mensaje" name="mensaje" minlength="10" maxlength="2000" placeholder="Escribe aquí tu consulta o indica el horario en que prefieres que te llamemos..." required="" rows="5"></textarea>
+</div>
+<div data-mv-perfil></div>
+<div>
+<button class="boton" style="cursor: pointer;" type="submit">Enviar por correo</button>
+<button class="boton boton-secundario" id="contacto-enviar-whatsapp" style="cursor: pointer; margin-top: 8px;" type="button">Enviar por WhatsApp</button>
+</div>
+</form>
+<aside class="panel-ayuda-cotizacion">
+<p class="etiqueta" style="color: #91a1fa;">Respuesta rápida</p>
+<h3>¿Necesitas atención inmediata?</h3>
+<p>Si deseas coordinar una visita técnica urgente o consultar disponibilidad de fechas, contáctanos directamente por WhatsApp o llamada.</p>
+<ul>
+<li><strong>Teléfono:</strong> +51 970 534 919</li>
+<li><strong>Horario:</strong> Lunes a Viernes, 8:00 a.m. - 6:00 p.m.</li>
+<li><strong>Cobertura:</strong> Todo Lima Metropolitana.</li>
+</ul>
+<a class="boton boton-verde" href="https://wa.me/51970534919?text=Hola%20MV%20Arquitectura,%20quisiera%20hacer%20una%20consulta." rel="noopener noreferrer" style="width: 100%;" target="_blank">Escribir por WhatsApp</a>
+</aside>
+</div>
+</section>
+<section id="contacto">
+<div class="contacto-datos">
+<p class="etiqueta">Ubicación y medios directos</p>
+<h2>Canales de Contacto Directo</h2>
+<address>
+<p><span>☎</span><strong>Teléfono:</strong> <a href="tel:+51970534919">+51 970 534 919</a></p>
+<p><span>●</span><strong>WhatsApp:</strong> <a href="https://wa.me/51970534919" rel="noopener noreferrer" target="_blank">Escríbenos por WhatsApp</a></p>
+<p><span>✉</span><strong>Correo:</strong> <a href="mailto:charmarva6789@gmail.com">charmarva6789@gmail.com</a></p>
+<p><span>◷</span><strong>Horario:</strong> Lunes a Viernes de 8:00 a.m. a 6:00 p.m.</p>
+<p><span>⌖</span><strong>Dirección:</strong> Los Auditores 190, San Juan de Lurigancho, Lima, Perú</p>
+</address>
+</div>
+<div class="mapa">
+<iframe allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps?q=Los%20Auditores%20190%2C%20Per%C3%BA&amp;output=embed" title="Mapa de Los Auditores 190, San Juan de Lurigancho, Lima, Perú">
+</iframe>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Los%20Auditores%20190%2C%20Per%C3%BA" rel="noopener noreferrer" target="_blank">⌖ Abrir en Google Maps</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="pie-contenido">
+<a aria-label="Volver al inicio" class="pie-logo" href="index.html">
+<img alt="MV Arquitectura, Diseño y Construcción" src="img/mv_logo_completo_blanco.png"/>
+</a>
+<div class="pie-enlaces">
+<h2>Arquitectura · Diseño · Construcción</h2>
+<nav aria-label="Navegación del pie de página">
+<a href="index.html">Inicio</a>
+<a href="servicios.html">Servicios</a>
+<a href="nosotros.html">Nosotros</a>
+<a href="proceso.html">Proceso</a>
+<a href="cotizacion.html">Cotización</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<a class="pie-libro-enlace" href="reclamaciones.html"><svg class="pie-libro-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-1.5-5.5-2-9-1.5v14c3.5-.5 6.5 0 9 1.5 2.5-1.5 5.5-2 9-1.5v-14C17.5 4 14.5 4.5 12 6Z"/><path d="M12 6v14"/></svg><span>Libro de Reclamaciones</span></a>
+<p>Redes sociales</p>
+<div class="redes">
+<a aria-label="Facebook" class="facebook" href="https://www.facebook.com/share/19VjqDyzb1/" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-facebook.svg"/>
+</a>
+<a aria-label="WhatsApp" class="whatsapp" href="https://wa.me/51970534919" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-whatsapp.svg"/>
+</a>
+<a aria-label="Instagram" class="instagram" href="https://www.instagram.com/charlymarcelovasquez?avpt=YnpnYmRiOHNqM2hw" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-instagram.svg"/>
+</a>
+</div>
+</div>
+<p class="lema">Diseñando espacios,<br/>construyendo futuros.</p>
+</div>
+<p class="derechos">© 2026 MV Arquitectura, Diseño y Construcción. Todos los derechos reservados.</p>
+</footer>
+<a class="libro-acceso" href="reclamaciones.html" aria-label="Libro de Reclamaciones"><span aria-hidden="true">▤</span><span>Libro de Reclamaciones</span></a>
+<a aria-label="Contactar por WhatsApp" class="whatsapp-flotante" href="https://wa.me/51970534919" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-whatsapp.svg"/>
+</a>
+<script defer src="js/validacion-formularios.js"></script>
+<script defer="" src="js/script.js"></script>
+<script defer="" src="js/experiencia.js"></script>
+
+<script defer src="js/mavi-conversacion.js"></script>
+<script defer src="js/mavi-guias.js"></script>
+<script defer src="js/mavi-menu.js"></script>
+<script defer src="js/mavi.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+.mavi-raiz, .mavi-panel, .mavi-guia, .mavi-acceso-modal, .mavi-acceso-seccion {
+    --mavi-fondo: #f8fbff;
+    --mavi-papel: #fff;
+    --mavi-texto: #1d3354;
+    --mavi-suave: #435c78;
+    --mavi-borde: #bacce2;
+    --mavi-borde-control: #788faa;
+    --mavi-activo: #234ca9;
+    --mavi-alerta: #b37012;
+    --mavi-burbuja: #edf4fc;
+}
+html[data-tema="noche"] :is(.mavi-raiz, .mavi-panel, .mavi-guia, .mavi-acceso-modal, .mavi-acceso-seccion) {
+    --mavi-fondo: #192940;
+    --mavi-papel: #233952;
+    --mavi-texto: #f0f5ff;
+    --mavi-suave: #c3d7ed;
+    --mavi-borde: #6481a5;
+    --mavi-borde-control: #829dc0;
+    --mavi-activo: #315bbb;
+    --mavi-alerta: #ffcb72;
+    --mavi-burbuja: #263e5b;
+}
+.mavi-raiz [hidden], .mavi-panel [hidden], .mavi-panel[hidden], .mavi-guia[hidden], .mavi-dentro[hidden], .mavi-lanzador[hidden] { display: none !important; }
+.mavi-raiz { position: fixed; z-index: 270; right: max(20px, env(safe-area-inset-right)); bottom: calc(88px + env(safe-area-inset-bottom)); pointer-events: none; }
+.mavi-raiz *,.mavi-dentro * { box-sizing: border-box; }
+.mavi-lanzador, .mavi-panel, .mavi-guia { pointer-events: auto; }
+.mavi-lanzador {
+    position: relative; display: flex; align-items: center; gap: .34rem; margin-left: auto; padding: .25rem .62rem .25rem .25rem;
+    min-height: 46px; border: 1px solid #8eabd8; border-radius: 999px; background: #1d385d; color: #fff;
+    font: inherit; font-size: .82rem; font-weight: 750; cursor: pointer; box-shadow: 0 .3rem 1rem #111f3e42;
+}
+.mavi-lanzador img { width: 34px; height: 34px; }
+.mavi-lanzador::after {
+    content: '¿Necesitas ayuda?'; display: none; position: absolute; right: calc(100% + .45rem); top: 50%; transform: translateY(-50%);
+    color: #fff; background: #172e4d; border: 1px solid #7e9bc3; border-radius: .45rem; padding: .38rem .55rem; white-space: nowrap;
+}
+.mavi-lanzador:is(:hover,:focus-visible)::after { display: block; }
+.mavi-panel, .mavi-guia {
+    width: min(23rem, calc(100vw - 28px)); margin: 0 0 .55rem; border: 1px solid var(--mavi-borde); border-radius: 12px;
+    background: var(--mavi-fondo); color: var(--mavi-texto); box-shadow: 0 .6rem 2rem #07152d35; overflow: hidden;
+    font: inherit; font-size: .9rem;
+}
+.mavi-panel { display: flex; flex-direction: column; max-height: min(35rem,max(12rem,calc(100dvh - var(--altura-cabecera,4rem) - 9rem))); }
+.mavi-cabecera { display: flex; flex: 0 0 auto; align-items: center; gap: .55rem; padding: .66rem .65rem; background: var(--mavi-papel); border-bottom: 1px solid var(--mavi-borde); }
+.mavi-avatar { width: 38px; height: 38px; flex: 0 0 auto; }
+.mavi-identidad { min-width: 0; flex: 1 1 auto; display: grid; gap: .1rem; }
+.mavi-identidad strong { font-size: 1.03rem; }
+.mavi-contexto { font-size: .76rem; color: var(--mavi-suave); overflow-wrap: anywhere; }
+.mavi-controles { display: flex; flex: 0 0 auto; gap: .28rem; }
+.mavi-panel button, .mavi-guia button, .mavi-acceso-modal, .mavi-acceso-seccion, .mavi-guia a, .mavi-opciones a {
+    padding: .36rem .58rem; border: 1px solid var(--mavi-borde); border-radius: .42rem; color: var(--mavi-texto); background: var(--mavi-papel);
+    font: inherit; font-weight: 650; font-size: .81rem; line-height: 1.26; text-align: center; text-decoration: none; cursor: pointer;
+}
+.mavi-panel button:hover, .mavi-guia button:hover, :is(.mavi-acceso-modal,.mavi-acceso-seccion):hover, .mavi-opciones a:hover { border-color: var(--mavi-activo); background: var(--mavi-burbuja); }
+.mavi-controles button { min-width: 2.3rem; min-height: 2.3rem; padding: 0 .34rem; font-size: 1.12rem; }
+.mavi-panel .mavi-primario, .mavi-guia .mavi-primario { background: var(--mavi-activo); color: #fff; border-color: var(--mavi-activo); }
+.mavi-panel .mavi-primario:hover, .mavi-guia .mavi-primario:hover { background: var(--mavi-activo); box-shadow: inset 0 0 0 1px #fff; }
+.mavi-panel :is(button,a):focus-visible, .mavi-guia :is(button,a):focus-visible, :is(.mavi-lanzador,.mavi-acceso-modal,.mavi-acceso-seccion):focus-visible { outline: 2px solid var(--mavi-alerta); outline-offset: 2px; }
+.mavi-contenido { flex: 1 1 auto; min-height: 0; padding: .65rem; overflow-y: auto; overscroll-behavior: contain; }
+.mavi-log { display: grid; gap: .4rem; min-width: 0; }
+.mavi-log:empty { display: none; }
+.mavi-mensaje { padding: .52rem .64rem; margin: 0; background: var(--mavi-burbuja); color: var(--mavi-texto); border-radius: .55rem; overflow-wrap: anywhere; white-space: pre-line; line-height: 1.45; }
+.mavi-mensaje.mavi-mensaje-usuario { justify-self: end; color: var(--mavi-suave); background: transparent; }
+.mavi-opciones { display: grid; grid-template-columns: minmax(0,1fr); gap: .32rem; margin-top: .52rem; }
+.mavi-panel .mavi-opciones :is(button,a) {
+    display: flex; align-items: center; justify-content: space-between; gap: .55rem;
+    width: 100%; min-width: 0; min-height: 44px; padding: .48rem .65rem;
+    border-color: var(--mavi-borde-control); text-align: start; font-size: .86rem; overflow-wrap: anywhere;
+}
+.mavi-opciones :is(button,a)::after {
+    content: ''; flex: 0 0 .42rem; block-size: .42rem; margin-right: .17rem;
+    border-block-start: 1.5px solid currentColor; border-inline-end: 1.5px solid currentColor; transform: rotate(45deg);
+}
+.mavi-opciones :is(button,a):focus-visible { outline-offset: -3px; }
+.mavi-opciones:empty { display: none; }
+.mavi-ia { justify-self: start; padding: .42rem .5rem; border: 1px solid var(--mavi-borde); border-radius: .42rem; color: var(--mavi-suave); font-size: .78rem; }
+.mavi-ia summary { color: var(--mavi-texto); font-weight: 650; cursor: pointer; }
+.mavi-ia summary:focus-visible { outline: 2px solid var(--mavi-alerta); outline-offset: 2px; }
+.mavi-ia p { margin: .38rem 0; line-height: 1.35; }
+.mavi-ia p.mavi-ia-estado:empty { margin: 0; }
+.mavi-ia button:disabled { opacity: .6; cursor: wait; }
+.mavi-pie { display: flex; flex: 0 0 auto; justify-content: space-between; gap: .08rem .3rem; padding: .2rem .55rem .3rem; border-top: 1px solid var(--mavi-borde); background: var(--mavi-papel); }
+.mavi-panel .mavi-pie button { min-width: 0; min-height: 36px; padding: .2rem .36rem; color: var(--mavi-suave); background: transparent; border-color: transparent; overflow-wrap: anywhere; }
+.mavi-panel .mavi-pie button:hover { background: var(--mavi-burbuja); color: var(--mavi-texto); }
+:is(.mavi-acceso-modal,.mavi-acceso-seccion) { display: inline-flex; align-items: center; gap: .32rem; width: fit-content; min-height: 35px; }
+:is(.mavi-acceso-modal,.mavi-acceso-seccion) img { width: 24px; height: 24px; }
+.mavi-dentro { padding: .42rem .65rem; flex: 0 0 auto; }
+.mavi-dentro .mavi-panel, .mavi-dentro .mavi-guia { width: 100%; margin: 0; max-height: min(28rem,58dvh); box-shadow: none; }
+.mavi-dentro-lateral { padding: 0; min-width: 0; }
+.remodelacion-dialogo .mavi-dentro .mavi-panel { max-height: min(25rem,47dvh); }
+.remodelacion-dialogo button.mavi-acceso-modal { min-height: 34px; margin-block-start: .38rem; padding: .22rem .45rem; }
+.mavi-guia { padding: .55rem .65rem; }
+.mavi-guia-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-bottom: .22rem; }
+.mavi-guia small { color: var(--mavi-suave); }
+.mavi-guia p { margin: 0 0 .45rem; line-height: 1.35; }
+.mavi-guia-acciones { display: flex; flex-wrap: wrap; gap: .28rem; }
+.mavi-destacado { outline: 3px solid #cb8718 !important; outline-offset: 3px; }
+html[data-tema="noche"] .mavi-destacado { outline-color: #ffd071 !important; }
+@media (max-width: 520px) {
+    .mavi-raiz { right: max(12px, env(safe-area-inset-right)); bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .mavi-lanzador::after { display: none !important; }
+    .mavi-panel, .mavi-guia { width: min(23rem,calc(100vw - 24px)); }
+}
+@media (max-height: 420px) {
+    .mavi-contenido { padding-block: .42rem; }
+    .mavi-cabecera { padding-block: .36rem; }
+    .mavi-pie { padding-block: .1rem; }
+}
+@media print {
+    .mavi-raiz, .mavi-dentro, .mavi-acceso-modal, .mavi-acceso-seccion { display: none !important; }
+}

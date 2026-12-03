@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><script src="js/tema.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Servicios de remodelación: albañilería, acabados, carpintería, electricidad, vidriería, interiores, mobiliario, obras menores y mantenimiento." name="description"/>
+<title>Servicios - MV Arquitectura, Diseño y Construcción</title>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="css/mavi.css" rel="stylesheet"/>
+<link href="css/remodelacion.css" rel="stylesheet"/>
+</head>
+<body class="pagina-servicios">
+<div aria-hidden="true" class="pantalla-carga">
+<img alt="" src="img/mv_logo_completo_blanco.png"/>
+<span class="circulo-carga"></span>
+<p>Preparando espacios...</p>
+</div>
+<header>
+<a aria-label="Ir al inicio" class="marca" href="index.html">
+<img alt="MV Arquitectura, Diseño y Construcción" src="img/mv_logo_completo_blanco.png"/>
+</a>
+<input aria-hidden="true" class="menu-toggle" id="menu-toggle" type="checkbox"/>
+<label aria-label="Abrir o cerrar menú" class="menu-hamburguesa" for="menu-toggle">☰</label>
+<nav aria-label="Navegación principal">
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="servicios.html">Servicios</a></li>
+<li><a href="nosotros.html">Nosotros</a></li>
+<li><a href="proceso.html">Proceso</a></li>
+<li><a href="cotizacion.html">Cotización</a></li>
+<li><a href="index.html#contacto">Contacto</a></li>
+</ul>
+</nav>
+<div class="busqueda-sitio" role="search">
+<label class="sr-only" for="buscar-sitio">Buscar servicios, proyectos y herramientas</label>
+<input aria-autocomplete="list" aria-controls="resultados-busqueda" aria-expanded="false" autocomplete="off" id="buscar-sitio" placeholder="Buscar servicios o soluciones..." type="search"/>
+<span aria-hidden="true" class="busqueda-icono">⌕</span>
+<div aria-label="Resultados de búsqueda" class="resultados-busqueda" hidden="" id="resultados-busqueda" role="listbox"></div>
+</div>
+<div class="tema-selector"><label class="tema-etiqueta" for="tema-mv">Apariencia</label><select aria-label="Elegir apariencia del sitio" id="tema-mv"><option value="auto">◐ Automático</option><option value="dia">☀ Día</option><option value="noche">☾ Noche</option></select></div></header>
+<main>
+<section id="inicio">
+<div class="inicio-texto">
+<p class="etiqueta">Soluciones integrales</p>
+<h1>Especialistas en cada etapa de tu obra y remodelación</h1>
+<p>
+                    Proyectos residenciales y comerciales desarrollados bajo dirección técnica profesional. 
+                    El servicio integra las especialidades necesarias para ejecutar el proyecto con una coordinación clara.
+                </p>
+<p><strong>Soluciones para obra civil, instalaciones, acabados y mantenimiento.</strong></p>
+<a class="boton" href="cotizacion.html">Cotizar un servicio</a>
+</div>
+<div class="galeria-css galeria-inicio">
+<img alt="Diseño y remodelación integral de espacios" src="img/interiores_distribucion_de_espacios.jpg"/>
+<img alt="Ejecución de obra civil y construcción" src="img/albanileria_construccion_desde_cero.jpg"/>
+</div>
+</section>
+<section id="servicios">
+<p class="etiqueta">Especialidades</p>
+<h2>Servicios para cada espacio</h2>
+<p class="introduccion-servicios">Seleccione una especialidad para consultar trabajos, explorar imágenes y solicitar una cotización.</p>
+<div class="entrada-remodelacion" id="remodelacion-personalizada">
+<div><h3>Encuentra tu remodelación ideal</h3><p>Elige un estilo, personaliza tu espacio y descubre qué trabajos se ajustan a tus necesidades.</p></div>
+<button class="boton" data-remodelacion-abrir type="button">Explorar propuestas</button>
+</div>
+<div aria-label="Filtrar servicios" class="filtros-servicios" role="group">
+<button aria-pressed="true" class="filtro-servicio activo" data-filtro="todos" type="button">Todos</button>
+<button aria-pressed="false" class="filtro-servicio" data-filtro="obra" type="button">Obras</button>
+<button aria-pressed="false" class="filtro-servicio" data-filtro="acabados" type="button">Acabados</button>
+<button aria-pressed="false" class="filtro-servicio" data-filtro="diseno" type="button">Diseño y mobiliario</button>
+<button aria-pressed="false" class="filtro-servicio" data-filtro="instalaciones" type="button">Instalaciones</button>
+<button aria-pressed="false" class="filtro-servicio" data-filtro="cuidado" type="button">Mantenimiento</button>
+</div>
+<p aria-live="polite" class="contador-servicios" id="contador-servicios">9 especialidades disponibles</p>
+<div aria-hidden="true" class="particulas">
+<input class="particula-control" id="burbuja-1" tabindex="-1" type="checkbox"/>
+<label class="particula particula-1" for="burbuja-1"></label>
+<input class="particula-control" id="burbuja-2" tabindex="-1" type="checkbox"/>
+<label class="particula particula-2" for="burbuja-2"></label>
+<input class="particula-control" id="burbuja-3" tabindex="-1" type="checkbox"/>
+<label class="particula particula-3" for="burbuja-3"></label>
+<input class="particula-control" id="burbuja-4" tabindex="-1" type="checkbox"/>
+<label class="particula particula-4" for="burbuja-4"></label>
+<input class="particula-control" id="burbuja-5" tabindex="-1" type="checkbox"/>
+<label class="particula particula-5" for="burbuja-5"></label>
+<input class="particula-control" id="burbuja-6" tabindex="-1" type="checkbox"/>
+<label class="particula particula-6" for="burbuja-6"></label>
+</div>
+<div class="contenedor-tarjetas">
+<article class="tarjeta servicio-card" data-grupo="obra" data-servicio="Albañilería y Obra Civil" id="servicio-albanileria">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Levantamiento de muros y construcción" src="img/albanileria_levantamiento_de_muros.jpg"/>
+<img alt="Colocación de cerámicos y porcelanatos" src="img/albanileria_colocacion_de_ceramicos_y_porcelanatos.jpg"/>
+<img alt="Detalle de albañilería y obra civil" loading="lazy" src="img/albanileria_demoliciones.jpg"/>
+</div>
+<p class="categoria-servicio">Obras</p>
+<h3>Albañilería y Obra Civil</h3>
+<p>Construcción desde cero, demoliciones controladas, levantamiento de muros, tarrajeo, nivelación de pisos y enchapado de cerámicos y porcelanatos.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Alba%C3%B1iler%C3%ADa%20y%20Obra%20Civil#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="acabados" data-servicio="Pintura y Acabados" id="servicio-pintura">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Empastado y preparación de muros" src="img/pintura_empastado.jpg"/>
+<img alt="Impermeabilización de techos y fachadas" src="img/pintura_impermeabilizacion_de_techos.jpg"/>
+<img alt="Detalle de pintura y acabados" loading="lazy" src="img/pintura_pintura_interior.jpg"/>
+</div>
+<p class="categoria-servicio">Acabados</p>
+<h3>Pintura y Acabados</h3>
+<p>Pintura interior y exterior, empastado fino, impermeabilización de techos y fachadas, aplicación de microcemento y acabados decorativos.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Pintura%20y%20Acabados#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="diseno" data-servicio="Carpintería" id="servicio-carpinteria">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Fabricación e instalación de clósets a medida" src="img/carpinteria_closets.jpg"/>
+<img alt="Instalación de pisos de madera y laminados" src="img/carpinteria_pisos_de_madera.jpg"/>
+<img alt="Detalle de carpintería" loading="lazy" src="img/carpinteria_muebles_de_cocina.jpg"/>
+</div>
+<p class="categoria-servicio">Diseño y mobiliario</p>
+<h3>Carpintería</h3>
+<p>Diseño y fabricación de muebles altos y bajos de cocina, clósets empotrados, puertas de madera, zócalos e instalación de pisos laminados.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Carpinter%C3%ADa#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="instalaciones" data-servicio="Electricidad e Iluminación" id="servicio-electricidad">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Armado y mantenimiento de tableros generales" src="img/electricidad_tableros_generales.jpg"/>
+<img alt="Cambio y renovación de cableado eléctrico" src="img/electricidad_cambio_de_cableado.jpg"/>
+<img alt="Detalle de electricidad e iluminación" loading="lazy" src="img/electricidad_luminarias_led.jpg"/>
+</div>
+<p class="categoria-servicio">Instalaciones</p>
+<h3>Electricidad e Iluminación</h3>
+<p>Instalaciones eléctricas completas, renovación de cableado, armado de tableros generales, luminarias LED y sistemas de puesta a tierra y protección.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Electricidad%20e%20Iluminaci%C3%B3n#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="acabados" data-servicio="Vidriería y Ventanería" id="servicio-vidrieria">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Instalación de ventanas de aluminio y PVC" src="img/vidrieria_ventanas_de_aluminio.jpg"/>
+<img alt="Barandas de vidrio templado y acero" src="img/vidrieria_barandas.jpg"/>
+<img alt="Detalle de vidriería y ventanería" loading="lazy" src="img/vidrieria_mamparas.jpg"/>
+</div>
+<p class="categoria-servicio">Acabados</p>
+<h3>Vidriería y Ventanería</h3>
+<p>Fabricación e instalación de mamparas corredizas, ventanas acústicas de aluminio y PVC, espejos a medida, barandas y vidrio templado.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Vidrier%C3%ADa%20y%20Ventaner%C3%ADa#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="diseno" data-servicio="Diseño de Interiores" id="servicio-interiores">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Selección de materiales y acabados interiores" src="img/interiores_eleccion_de_acabados.jpg"/>
+<img alt="Diseño de iluminación arquitectónica interior" src="img/interiores_iluminacion.jpg"/>
+<img alt="Detalle de diseño de interiores" loading="lazy" src="img/interiores_mobiliario.jpg"/>
+</div>
+<p class="categoria-servicio">Diseño y mobiliario</p>
+<h3>Diseño de Interiores</h3>
+<p>Optimización y distribución de espacios, asesoría en elección de texturas y acabados, diseño de iluminación y mobiliario personalizado.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Dise%C3%B1o%20de%20Interiores#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="diseno" data-servicio="Mobiliario personalizado" id="servicio-mobiliario">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Mobiliario personalizado: ejemplo de intervención" loading="lazy" src="img/carpinteria_muebles_de_cocina.jpg"/>
+<img alt="Mobiliario personalizado: materiales y acabados" loading="lazy" src="img/interiores_mobiliario.jpg"/>
+<img alt="Mobiliario personalizado: detalles del servicio" loading="lazy" src="img/carpinteria_closets.jpg"/>
+</div>
+<p class="categoria-servicio">Diseño y mobiliario</p>
+<h3>Mobiliario personalizado</h3>
+<p>Muebles de cocina, clósets, módulos de almacenaje y soluciones a medida en madera o melamina.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Mobiliario%20personalizado#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="obra" data-servicio="Obras menores" id="servicio-obras-menores">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Obras menores: ejemplo de intervención" loading="lazy" src="img/albanileria_tarrajeo.jpg"/>
+<img alt="Obras menores: materiales y acabados" loading="lazy" src="img/albanileria_nivelacion_de_pisos.jpg"/>
+<img alt="Obras menores: detalles del servicio" loading="lazy" src="img/albanileria_demoliciones.jpg"/>
+</div>
+<p class="categoria-servicio">Obras</p>
+<h3>Obras menores</h3>
+<p>Reparación de muros, resanes, divisiones ligeras, nivelación puntual y adecuaciones de espacios.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Obras%20menores#formulario-cotizacion">Cotizar →</a></div>
+</article>
+<article class="tarjeta servicio-card" data-grupo="cuidado" data-servicio="Mantenimiento" id="servicio-mantenimiento">
+<div class="galeria-css galeria-tarjeta">
+<img alt="Mantenimiento: ejemplo de intervención" loading="lazy" src="img/pintura_impermeabilizacion_de_techos.jpg"/>
+<img alt="Mantenimiento: materiales y acabados" loading="lazy" src="img/electricidad_sistemas_de_proteccion.jpg"/>
+<img alt="Mantenimiento: detalles del servicio" loading="lazy" src="img/pintura_impermeabilizacion_de_fachadas.jpg"/>
+</div>
+<p class="categoria-servicio">Mantenimiento</p>
+<h3>Mantenimiento</h3>
+<p>Revisión y mantenimiento preventivo de acabados, impermeabilización y elementos del inmueble.</p>
+<div class="acciones-servicio"><button class="ver-detalle-servicio" type="button">Ver fotos y detalles</button><button class="estimar-servicio" type="button" aria-label="Calcular materiales y costo de este servicio">Calcular costo</button><a href="cotizacion.html?servicio=Mantenimiento#formulario-cotizacion">Cotizar →</a></div>
+</article>
+</div>
+<p class="mas-servicios">
+<strong>¿No encuentra lo que necesita?</strong> Envíe los detalles del espacio para evaluar el alcance del trabajo. <a href="cotizacion.html#formulario-cotizacion">Consultar un trabajo específico →</a>
+</p>
+</section>
+<section id="beneficios">
+<div class="beneficios-texto">
+<p class="etiqueta">Alcance de obra</p>
+<h2>¿Qué incluye cada intervención?</h2>
+<ul>
+<li><strong>Obra Gruesa y Estructuras:</strong> Demoliciones, cimentación, muros de albañilería, tarrajeos y contrapisos nivelados.</li>
+<li><strong>Instalaciones Técnicas:</strong> Redes eléctricas entubadas, tableros termomagnéticos e iluminación decorativa.</li>
+<li><strong>Acabados Arquitectónicos:</strong> Enchapes de porcelanato, pintura lavable, microcemento, carpintería en melamina/madera y vidrio templado.</li>
+<li><strong>Control de Calidad:</strong> Supervisión constante de materiales y limpieza final antes de la entrega.</li>
+</ul>
+</div>
+<div class="galeria-css galeria-beneficios">
+<img alt="Proceso de tarrajeo y nivelación en obra" src="img/albanileria_tarrajeo.jpg"/>
+<img alt="Instalación de puertas y acabados de carpintería" src="img/carpinteria_puertas.jpg"/>
+</div>
+</section>
+<section id="cotizacion">
+<div class="galeria-css galeria-cotizacion">
+<img alt="Proyecto residencial ejecutado por MV" src="img/img_07.jpeg"/>
+<img alt="Diseño y construcción moderna" src="img/img_12.jpeg"/>
+</div>
+<div class="cotizacion-texto">
+<p class="etiqueta">Presupuesto a medida</p>
+<h2>¿Necesitas combinar varios servicios para tu proyecto?</h2>
+<a class="boton boton-verde" href="cotizacion.html">Solicitar cotización ahora</a>
+</div>
+</section>
+</main>
+<dialog class="est-modal" id="estimador-servicio-modal" aria-labelledby="est-titulo">
+  <div class="est-modal-cuerpo">
+    <div class="est-encabezado">
+      <div><h2 id="est-titulo">Calcula tu servicio</h2><p id="est-servicio"></p></div>
+      <button type="button" id="est-cerrar" class="est-cerrar" aria-label="Cerrar calculadora">×</button>
+    </div>
+    <div class="est-contenido">
+      <div class="est-panel-entrada">
+        <label for="est-trabajo">Trabajo a cotizar</label>
+        <select id="est-trabajo"></select>
+        <div id="est-tipo-medida-contenedor"><label for="est-tipo-medida">¿Cómo deseas ingresar las medidas?</label>
+          <select id="est-tipo-medida"><option value="directo">Ya conozco los m²</option><option value="dimensiones">Calcular con medidas</option></select>
+        </div>
+        <div id="est-cantidad-contenedor" class="est-cantidad">
+          <label for="est-cantidad" id="est-cantidad-label">Superficie a intervenir</label>
+          <div class="est-input-unidad"><input id="est-cantidad" type="number" min="0.1" max="2000" step="0.01" inputmode="decimal" value="12"><span id="est-unidad-cantidad">m²</span></div>
+        </div>
+        <div id="est-medidas" hidden>
+          <div class="est-dos-campos">
+            <div><label for="est-medida-uno" id="est-medida-uno-label">Largo (m)</label><input type="number" id="est-medida-uno" min="0.1" max="100" step="0.01" inputmode="decimal" value="4"></div>
+            <div><label for="est-medida-dos" id="est-medida-dos-label">Ancho (m)</label><input type="number" id="est-medida-dos" min="0.1" max="100" step="0.01" inputmode="decimal" value="3"></div>
+          </div>
+          <div id="est-aberturas-grupo" hidden><label for="est-aberturas">Puertas o aberturas a descontar (m²)</label><input type="number" id="est-aberturas" min="0" max="2000" step="0.01" inputmode="decimal" value="0"></div>
+          <p class="est-ayuda">Se calcula la superficie neta antes de estimar materiales.</p>
+        </div>
+        <details class="est-precios" id="est-precios"><summary>Usar mis propios precios</summary>
+          <p class="est-ayuda">Los valores son de referencia en soles. Puedes ajustarlos si cuentas con otros precios.</p>
+          <div id="est-precios-lista"></div>
+          <label class="est-tarifa" for="est-tarifa-mano">Mano de obra (S/ por unidad de trabajo)<input id="est-tarifa-mano" type="number" min="0" max="100000" step="0.01" inputmode="decimal"></label>
+          <button type="button" id="est-restablecer" class="est-restablecer">Restablecer precios</button>
+        </details>
+      </div>
+      <div class="est-panel-resultado" aria-live="polite">
+        <div class="est-importe"><small>Estimación total · materiales + mano de obra</small><strong id="est-total">—</strong><span id="est-area">—</span></div>
+        <div class="est-cifras"><div><span>Materiales</span><strong id="est-materiales-total">—</strong></div><div><span>Mano de obra</span><strong id="est-mano-total">—</strong></div></div>
+        <div class="est-plazo"><span aria-hidden="true">◷</span><div><small>Tiempo aproximado</small><strong id="est-duracion">—</strong><p id="est-duracion-detalle"></p></div></div>
+        <details class="est-materiales"><summary>Materiales y cantidades estimadas</summary><div id="est-materiales-lista"></div></details>
+        <p class="est-supuesto" id="est-supuesto"></p>
+        <p class="est-minimo" id="est-pago-minimo"></p>
+      </div>
+    </div>
+    <div class="est-pie"><p id="est-aviso" role="status">Valores referenciales sujetos a evaluación técnica.</p><span class="est-total-movil" aria-live="polite"><small>Total estimado</small><strong id="est-total-pie">—</strong></span><button class="est-accion" type="button" id="est-enviar">Pasar a Cotización <span aria-hidden="true">→</span></button></div>
+  </div>
+</dialog>
+
+<footer>
+<div class="pie-contenido">
+<a aria-label="Volver al inicio" class="pie-logo" href="index.html">
+<img alt="MV Arquitectura, Diseño y Construcción" src="img/mv_logo_completo_blanco.png"/>
+</a>
+<div class="pie-enlaces">
+<h2>Arquitectura · Diseño · Construcción</h2>
+<nav aria-label="Navegación del pie de página">
+<a href="index.html">Inicio</a>
+<a href="servicios.html">Servicios</a>
+<a href="nosotros.html">Nosotros</a>
+<a href="proceso.html">Proceso</a>
+<a href="cotizacion.html">Cotización</a>
+<a href="index.html#contacto">Contacto</a>
+</nav>
+<a class="pie-libro-enlace" href="reclamaciones.html"><svg class="pie-libro-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-1.5-5.5-2-9-1.5v14c3.5-.5 6.5 0 9 1.5 2.5-1.5 5.5-2 9-1.5v-14C17.5 4 14.5 4.5 12 6Z"/><path d="M12 6v14"/></svg><span>Libro de Reclamaciones</span></a>
+<p>Redes sociales</p>
+<div class="redes">
+<a aria-label="Facebook" class="facebook" href="https://www.facebook.com/share/19VjqDyzb1/" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-facebook.svg"/>
+</a>
+<a aria-label="WhatsApp" class="whatsapp" href="https://wa.me/51970534919" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-whatsapp.svg"/>
+</a>
+<a aria-label="Instagram" class="instagram" href="https://www.instagram.com/charlymarcelovasquez?avpt=YnpnYmRiOHNqM2hw" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-instagram.svg"/>
+</a>
+</div>
+</div>
+<p class="lema">Diseñando espacios,<br/>construyendo futuros.</p>
+</div>
+<p class="derechos">© 2026 MV Arquitectura, Diseño y Construcción. Todos los derechos reservados.</p>
+</footer>
+<a class="libro-acceso" href="reclamaciones.html" aria-label="Libro de Reclamaciones"><span aria-hidden="true">▤</span><span>Libro de Reclamaciones</span></a>
+<a aria-label="Contactar por WhatsApp" class="whatsapp-flotante" href="https://wa.me/51970534919" rel="noopener noreferrer" target="_blank">
+<img alt="" src="img/icon-whatsapp.svg"/>
+</a>
+<script defer src="js/moneda.js"></script>
+<script defer src="js/validacion-formularios.js"></script>
+<script defer="" src="js/script.js"></script>
+<script defer="" src="js/experiencia.js"></script>
+<script defer src="js/estimador-servicios.js"></script>
+<script defer src="js/planificador-costos.js"></script>
+<script defer src="js/proyecto-remodelacion.js"></script>
+<script defer src="js/remodelacion.js"></script>
+
+<script defer src="js/mavi-conversacion.js"></script>
+<script defer src="js/mavi-guias.js"></script>
+<script defer src="js/mavi-menu.js"></script>
+<script defer src="js/mavi.js"></script>
+</body>
+</html>
